@@ -42,6 +42,7 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.jpg',
       colorMode: {
         defaultMode: 'dark',
         disableSwitch: false,
@@ -50,6 +51,12 @@ const config = {
       navbar: {
         title: 'Campaign Wiki',
         items: [
+          {
+            href: 'https://nerdygerdy.net/',
+            label: 'Nerdy Gerdy Games',
+            position: 'right',
+            target: '_self',
+          },
           {
             type: 'docSidebar',
             sidebarId: 'wikiSidebar',
