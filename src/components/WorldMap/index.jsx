@@ -24,13 +24,27 @@ function PinMarker({ label, path, x, y }) {
 }
 
 export default function WorldMap() {
-  const imgSrc = useBaseUrl('/img/greenwold-map.jpg');
+  const small = useBaseUrl('/img/greenwold-map-900.webp');
+  const large = useBaseUrl('/img/greenwold-map-1600.webp');
+  const full = useBaseUrl('/img/greenwold-map.jpg');
   return (
-    <div className="world-map-container">
-      <img src={imgSrc} alt="Map of the Greenwold" />
-      {PIN_DEFS.map((pin) => (
-        <PinMarker key={pin.label} {...pin} />
-      ))}
-    </div>
+    <>
+      <div className="world-map-container">
+        <img
+          src={large}
+          srcSet={`${small} 900w, ${large} 1600w`}
+          sizes="(max-width: 996px) calc(100vw - 110px), 745px"
+          width="1600"
+          height="1200"
+          alt="Map of the Greenwold"
+        />
+        {PIN_DEFS.map((pin) => (
+          <PinMarker key={pin.label} {...pin} />
+        ))}
+      </div>
+      <p className="map-full-link">
+        <a href={full} target="_blank" rel="noopener">Open the full-size map</a> (5.8 MB)
+      </p>
+    </>
   );
 }

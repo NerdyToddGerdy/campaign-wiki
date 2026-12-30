@@ -108,6 +108,7 @@ a:hover {
 
 .world-map-container img {
   width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -152,4 +153,9 @@ a:hover {
 
 .map-pin:hover .pin-label {
   display: block;
+}
+
+.map-full-link {
+  margin-top: 0.5rem;
+  text-align: center;
 }
